@@ -15,7 +15,7 @@ interface Inquiry {
   created_at: string;
 }
 
-export default function AdminPage() {
+export default function InquiryPage() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [selected, setSelected] = useState<Inquiry | null>(null);
   const [loading, setLoading] = useState(true);
@@ -50,11 +50,11 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* 사이드바 - 문의 목록 */}
-      <div className="w-96 border-r border-gray-200 bg-white flex flex-col">
+    <div className="flex h-screen">
+      {/* 문의 목록 */}
+      <div className="w-80 border-r border-gray-200 bg-white flex flex-col">
         <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-          <h1 className="text-lg font-bold">VENESYS Admin</h1>
+          <h2 className="text-base font-bold">문의 목록</h2>
           <button onClick={fetchInquiries} className="text-sm text-blue-600 hover:underline">새로고침</button>
         </div>
         <div className="flex-1 overflow-y-auto">
